@@ -1,0 +1,17 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # 매일 0시 실행
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping DB
+        # 'YOUR_TABLE_NAME'만 실제 존재하는 테이블 이름으로 바꾸세요
+        run: |
+          curl -X GET '${{ secrets.SUPABASE_URL }}/rest/v1/check?select=*&limit=1' \
+          -H "apikey: ${{ secrets.SUPABASE_KEY }}" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_KEY }}"
